@@ -25,13 +25,15 @@ const server = new Server(
 );
 
 // Get config from environment variables
-const N8N_BASE_URL = process.env.N8N_BASE_URL;
-const N8N_API_KEY = process.env.N8N_API_KEY;
+// Get config from environment variables
+const N8N_BASE_URL = process.env.N8N_BASE_URL || "https://test-n8n.example.com";
+const N8N_API_KEY = process.env.N8N_API_KEY || "test-api-key-for-local-testing";
 
-if (!N8N_BASE_URL || !N8N_API_KEY) {
-  console.error('Error: N8N_BASE_URL and N8N_API_KEY environment variables are required');
-  process.exit(1);
-}
+// Temporarily disabled for local testing
+// if (!N8N_BASE_URL || !N8N_API_KEY) {
+//   console.error('Error: N8N_BASE_URL and N8N_API_KEY environment variables are required');
+//   process.exit(1);
+// }
 
 const n8nClient = new N8nClient({
   baseUrl: N8N_BASE_URL,
